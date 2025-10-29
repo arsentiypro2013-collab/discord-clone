@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discord Clone - Реальное общение</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Контейнер для регистрации и входа -->
+    <div class="auth-container" id="auth-container">
+        <div class="auth-form" id="login-form">
+            <h1 class="auth-title">С возвращением!</h1>
+            <p class="auth-subtitle">Мы так рады видеть вас снова!</p>
+            
+            <div class="form-group">
+                <label class="form-label">ЭЛ. ПОЧТА</label>
+                <input type="email" class="form-input" id="login-email" required>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">ПАРОЛЬ</label>
+                <input type="password" class="form-input" id="login-password" required>
+            </div>
+            
+            <button class="auth-button" id="login-button">Вход</button>
+            <div class="error-message" id="login-error"></div>
+            
+            <div class="auth-switch">
+                <span>Нужна учетная запись? </span>
+                <a href="#" class="auth-link" id="show-register">Зарегистрироваться</a>
+            </div>
+        </div>
+        
+        <div class="auth-form" id="register-form" style="display: none;">
+            <h1 class="auth-title">Создать учетную запись</h1>
+            
+            <div class="form-group">
+                <label class="form-label">ИМЯ ПОЛЬЗОВАТЕЛЯ</label>
+                <input type="text" class="form-input" id="register-username" required>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">ЭЛ. ПОЧТА</label>
+                <input type="email" class="form-input" id="register-email" required>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">ПАРОЛЬ</label>
+                <input type="password" class="form-input" id="register-password" required>
+            </div>
+            
+            <button class="auth-button" id="register-button">Продолжить</button>
+            <div class="error-message" id="register-error"></div>
+            
+            <div class="auth-switch">
+                <span>Уже есть учетная запись? </span>
+                <a href="#" class="auth-link" id="show-login">Войти</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Основной интерфейс приложения -->
+    <div class="app-container" id="app-container" style="display: none;">
+        <!-- Панель друзей и личных сообщений -->
+        <div class="friends-sidebar">
+            <div class="friends-header">
+                <span>Личные сообщения</span>
+                <span id="refresh-users" title="Обновить список">🔄</span>
+            </div>
+            
+            <div class="search-box">
+                <span>🔍</span>
+                <input type="text" class="search-input" placeholder="Найти пользователя..." id="friend-search">
+            </div>
+            
+            <div class="friends-list" id="friends-list">
+                <div class="loading-state">Загрузка пользователей...</div>
+            </div>
+            
+            <div class="user-panel">
+                <div class="current-user" id="current-user-panel">
+                    <div class="user-avatar-small" id="panel-user-avatar">?</div>
+                    <div class="user-info-small">
+                        <div class="user-name-small" id="panel-user-name">Загрузка...</div>
+                        <div class="user-status" id="panel-user-status">#0000</div>
+                    </div>
+                    <div class="logout-btn" id="logout-btn" title="Выйти">🚪</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Основная область чата -->
+        <div class="chat-area">
+            <div class="chat-header" id="chat-header">
+                <div class="chat-header-avatar friend-offline" id="chat-avatar">?</div>
+                <div class="chat-header-info">
+                    <div class="chat-header-name" id="chat-name">Выберите собеседника</div>
+                    <div class="chat-header-status" id="chat-status">Начните общение</div>
+                </div>
+                <div class="connection-status">
+                    <span id="connection-status">🟢</span>
+                </div>
+            </div>
+            
+            <div class="messages-container" id="messages-container">
+                <div class="welcome-message">
+                    <div class="welcome-icon">💬</div>
+                    <div class="welcome-text">Выберите собеседника из списка слева, чтобы начать общение</div>
+                </div>
+            </div>
+            
+            <div class="message-input-container" id="message-input-container" style="display: none;">
+                <textarea class="message-input" placeholder="Написать сообщение..." rows="1" id="message-input"></textarea>
+                <button class="send-button" id="send-button">➤</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
